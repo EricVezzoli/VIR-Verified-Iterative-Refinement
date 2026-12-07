@@ -95,7 +95,7 @@ You: "Reconcile: run templates/REVIEW.md on the prototype and the PRD,
       Artefacts Register."
 ```
 
-When the requester corrects something ("this shouldn't be there"), Claude Code logs it in `docs/ISSUES.md` with **Source: requester feedback** and updates the PRD change log in the same turn as the fix.
+When the requester corrects something ("this shouldn't be there"), Claude Code logs it in the same turn as the fix, following METHODOLOGY §Feedback Capture: in Prototype mode that is `docs/ISSUES.md` tagged **Defect** or **Requirement** with **Source: requester feedback**, plus a PRD change-log line when the spec changes.
 
 ### Building a new feature
 

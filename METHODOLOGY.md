@@ -71,12 +71,15 @@ This serves two purposes:
 
 Before writing or materially changing the PRD, the agent asks the requester the questions whose answers would change what gets built. The PRD stays **Draft** until they are answered.
 
-1. Ask at most **5 questions**, ranked by how much each answer would change scope, data model or flow. Each question names what it affects (e.g. "§4 Data Model, Step 3")
-2. Record questions and answers in the PRD's **Decision Log** (`templates/PRD-PRODUCT.md` §11) — open questions first, then resolved with date and decision
-3. Anything the agent assumes instead of asking is written as an **Assumption** in the Decision Log, so it is visible and reversible
-4. Answers that raise new questions become follow-ups (F1, F2, …) — they do not block work unless marked **Blocking**
+1. Ask at most **5 questions**, ranked by how much each answer would change scope, data model or flow. Each question names what it affects (e.g. "§4 Data Model, Step 3"). Save them to the PRD's §11 before anything else — it is normal for the first saved PRD to be only a header and the Decision Log
+2. Record each answer **together with the question it answers** — answers like "in that case…" are ambiguous without it
+3. Record questions and answers in the PRD's **Decision Log** (`templates/PRD-PRODUCT.md` §11) — open questions first, then resolved with date and decision
+4. Anything the agent assumes instead of asking is written as an **Assumption** in the Decision Log, so it is visible and reversible
+5. Answers that raise new questions become follow-ups (F1, F2, …) — they do not block work unless marked **Blocking**
 
 > **Key invariant:** No PRD moves past **Draft** with a blocking question open. A requester's answer is recorded in their words before it is interpreted.
+
+**Who approves.** The requester moves the PRD out of Draft. If the requester has delegated (e.g. "you decide", or an agent acting as product owner), the approver is named in the Decision Log as an Assumption — "Approved for Prototype by [agent/role], delegated by requester on [date]" — so the requester can overturn it.
 
 ### Phase 1: Specify
 
@@ -140,8 +143,9 @@ This phase is a pre-implementation gate for changes that affect interfaces, cont
 
 **Every correction from the requester is logged, in the same turn it is acted on.** A requester saying "this should not be there", "this sucks" or "change X" is a finding, not just an instruction:
 
-- Defect against the spec or quality bar → `BUGS.md` entry (Status: Resolved once fixed, with the requester's words as **Context**)
-- New or changed requirement → `ISSUES.md` entry with **Source: requester feedback**, then a PRD update and change-log line
+- Defect against the spec or quality bar (the build is wrong, the spec is right) → `BUGS.md` entry (Status: Resolved once fixed, with the requester's words as **Context**)
+- New or changed requirement, or a spec that was itself wrong → `ISSUES.md` entry with **Source: requester feedback** (or **User-Facing Review**), then a PRD update and change-log line
+- In Prototype mode, where `BUGS.md` is often absent, both go to `ISSUES.md` tagged **Defect** or **Requirement**
 - Preference that should outlive the project (tone, voice, style) → `CLAUDE.md` §Critical Conventions
 
 This is what keeps a fast iteration loop from losing its history.

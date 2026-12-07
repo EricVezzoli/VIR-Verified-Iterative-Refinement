@@ -113,7 +113,7 @@ Non-negotiable rules for anything a user sees. Feed these into the User-Facing R
 
 ## 11. Decision Log
 
-Filled by **Phase 0.5 Clarify** and kept current. Requester answers are quoted before they are interpreted.
+Filled **first**, by **Phase 0.5 Clarify** (it is normal for the first saved PRD to be only the header and this section), and kept current. Requester answers are quoted, next to the question they answer, before they are interpreted. If the requester delegated approval, name the approver here as an Assumption.
 
 ### Open
 

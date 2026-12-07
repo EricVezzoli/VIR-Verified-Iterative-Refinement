@@ -7,6 +7,10 @@
 **Result:** PASS | FAIL
 
 > **VIR Note:** Run this in Phase 4 Reconcile on everything a user will see or hear. It checks the deliverable *and the spec behind it*: if the PRD requires something that fails here, the finding goes to `ISSUES.md` and the PRD is corrected. Each item is binary and cites its evidence (screenshot, frame grab, page text, transcript).
+>
+> **Look, don't only script.** Scripted checks catch regressions; most review findings are only visible by looking. Take a screenshot of every screen and state (including empty, error and AI-filled states) and inspect each one against this list before marking anything PASS.
+>
+> **Don't pre-fill.** Leave Result, the PRD change log line and the Artefacts Register "Last review" column empty until the review has actually run.
 
 ---
 
@@ -54,6 +58,8 @@
 **Evidence commands:**
 
 ```bash
-# e.g. dump all visible text of the prototype and grep for internal data
-node -e "/* playwright: page.innerText('body') */" | grep -nE '[{}]|_id|"[a-z_]+":'
+# Dump visible text of every screen (Playwright: page.inner_text('body') per state) to screens.txt, then
+# look for structural leaks, not ordinary words — braces, quoted keys, snake_case/ids, enum-looking tokens:
+grep -nE '[{}\[\]]|"[A-Za-z_]+"\s*:|\b[a-z]+_[a-z_]+\b|\b(null|undefined|NaN)\b' screens.txt
+# Expect false positives; every hit is reviewed by eye, and the screenshot is the evidence.
 ```
