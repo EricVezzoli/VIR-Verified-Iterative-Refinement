@@ -69,6 +69,31 @@ print('Step 1: PASS')
 "
 ```
 
+### Acceptance test for a UI step *(example — any runnable, binary form is valid)*
+
+```bash
+# Browser check with Playwright (Python): flow advances, no internal data on screen
+python3 -c "
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    page = p.chromium.launch().new_page()
+    page.goto('file:///path/to/prototype/index.html')
+    page.fill('#name', 'Milo'); page.click('#next')
+    assert page.is_visible('#step2'), 'Step 2 not shown'
+    assert '{' not in page.inner_text('body'), 'Internal data visible'
+    print('Step 1: PASS')
+"
+```
+
+```gherkin
+# Or as a Gherkin scenario run by a BDD runner (behave, cucumber, playwright-bdd)
+Scenario: Owner finishes onboarding by taps alone
+  Given I am on the first onboarding screen
+  When I enter the name "Milo" and press "Continue"
+  Then I see the "Do's and don'ts" screen
+  And no screen shows JSON or field ids
+```
+
 ---
 
 ## Step 2: [Next Layer]

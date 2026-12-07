@@ -67,11 +67,23 @@ This serves two purposes:
 
 ## The Development Loop
 
+### Phase 0.5: Clarify
+
+Before writing or materially changing the PRD, the agent asks the requester the questions whose answers would change what gets built. The PRD stays **Draft** until they are answered.
+
+1. Ask at most **5 questions**, ranked by how much each answer would change scope, data model or flow. Each question names what it affects (e.g. "§4 Data Model, Step 3")
+2. Record questions and answers in the PRD's **Decision Log** (`templates/PRD-PRODUCT.md` §11) — open questions first, then resolved with date and decision
+3. Anything the agent assumes instead of asking is written as an **Assumption** in the Decision Log, so it is visible and reversible
+4. Answers that raise new questions become follow-ups (F1, F2, …) — they do not block work unless marked **Blocking**
+
+> **Key invariant:** No PRD moves past **Draft** with a blocking question open. A requester's answer is recorded in their words before it is interpreted.
+
 ### Phase 1: Specify
 
-1. Write or update the **root PRD** with the system's requirements
+1. Write or update the **root PRD** with the system's requirements — use `templates/PRD.md` for systems work and `templates/PRD-PRODUCT.md` for user-facing products (personas, journeys, hypotheses)
 2. Create **extension specs** for complex subsystems
 3. Define **success criteria** — measurable outcomes that determine when the work is done
+4. For user-facing products, write each success criterion as a **hypothesis** ("We believe X; we'll know when Y reaches Z") so the prototype can test it
 
 ### Phase 1.5: Propose & Validate *(optional)*
 
@@ -92,6 +104,14 @@ This phase is a pre-implementation gate for changes that affect interfaces, cont
 3. Identify **reuse opportunities** from existing code
 4. Include **reconciliation checkpoints** at the end
 
+**Acceptance tests may be written in any runnable form** that fits the deliverable — the rule is *runnable and binary*, not *Python*:
+
+| Deliverable | Test form |
+|-------------|-----------|
+| Library, service, data | Python / shell one-liner with `assert` |
+| UI flow, prototype | Browser script (Playwright, or JS run in the page) or a Gherkin scenario executed by a BDD runner |
+| Copy, content, media | Checklist from `templates/REVIEW.md` with each item marked PASS / FAIL, plus the command that produced the evidence (screenshot, frame grab, transcript) |
+
 ### Phase 3: Build
 
 1. Execute steps **serially** — do not skip ahead
@@ -104,8 +124,10 @@ This phase is a pre-implementation gate for changes that affect interfaces, cont
 1. Compare all deliverables against the spec
 2. Run the full test suite
 3. Record **success criteria results** (PASS / FAIL with notes)
-4. Update the agent onboarding file (CLAUDE.md) with new module documentation
-5. File any discovered issues in ISSUES.md
+4. **Run the User-Facing Review** (`templates/REVIEW.md`) on every screen, message and media asset a user will see. The spec is not exempt: if the PRD itself requires something that fails the review (e.g. showing internal data to users), file it and correct the PRD — the root PRD is authoritative, not infallible
+5. Update the agent onboarding file (CLAUDE.md) with new module documentation
+6. File any discovered issues in ISSUES.md
+7. Update the **Artefacts Register** in the PRD (prototype links, demo videos, scripts) so non-code deliverables are traceable
 
 ### Phase 5: Operate
 
@@ -113,6 +135,34 @@ This phase is a pre-implementation gate for changes that affect interfaces, cont
 2. Track known limitations in **WARNINGS.md** with mitigation status
 3. Track feature gaps in **ISSUES.md** with proposed fixes
 4. Update the root PRD when the system's behavior diverges from the spec
+
+### Feedback Capture (all phases)
+
+**Every correction from the requester is logged, in the same turn it is acted on.** A requester saying "this should not be there", "this sucks" or "change X" is a finding, not just an instruction:
+
+- Defect against the spec or quality bar → `BUGS.md` entry (Status: Resolved once fixed, with the requester's words as **Context**)
+- New or changed requirement → `ISSUES.md` entry with **Source: requester feedback**, then a PRD update and change-log line
+- Preference that should outlive the project (tone, voice, style) → `CLAUDE.md` §Critical Conventions
+
+This is what keeps a fast iteration loop from losing its history.
+
+## Prototype Mode
+
+For clickable prototypes, mock-ups, demos and design exercises — work measured in hours, where nothing ships to production — VIR runs a **declared lightweight path**. Declare it in `CLAUDE.md` (`**VIR mode:** Prototype`) so skipped steps are a decision, not an omission.
+
+```
+Phase 0.5 Clarify → Phase 1 Specify (PRD-PRODUCT) → Build → Phase 4 Reconcile (incl. User-Facing Review)
+```
+
+| Kept | Skipped (until the work leaves Prototype mode) |
+|------|-----------------------------------------------|
+| Clarify, Decision Log | `PLAN.md` — the PRD's §Core Flow is the plan |
+| PRD-PRODUCT with hypotheses | `DEPLOYMENT.md`, `WARNINGS.md` |
+| Runnable acceptance checks (browser / review checklist) | Phase 1.5 Proposal & Local Test |
+| User-Facing Review, Artefacts Register | Serial step gates |
+| Feedback Capture (BUGS / ISSUES) | |
+
+**Exit Prototype mode** when any of these becomes true: real users or data, a second developer, code that will be reused in production. On exit, write `PLAN.md` from the prototype and run the full loop.
 
 ## Working with AI Agents
 
@@ -142,15 +192,19 @@ This file is the agent's "briefing document." It should be comprehensive enough 
 | Validating changes | TESTS.md | Runnable test commands with expected output |
 | Proposing a non-trivial change | PROPOSAL.md | Captures solution, risks, and PRD impact before any code is written |
 | Validating a proposal locally | LOCAL_TEST.md | Gates PRD updates behind a confirmed local pass |
+| Starting or re-scoping work | PRD §Decision Log | Clarify questions, assumptions and decisions in one place |
+| Shipping anything a user sees | REVIEW.md | Catches internal data, jargon and broken states before the requester does |
 
 ### Key Rules for Agents
 
-1. **Trust the root PRD** over any other document when conflicts arise
-2. **Read BUGS.md and WARNINGS.md** before modifying affected components
-3. **Follow Plans serially** — do not skip steps or reconciliation
-4. **Run acceptance tests** after completing each step
-5. **Use precise cross-references** (file:line, §section) in all documentation updates
-6. **Update CLAUDE.md** when adding new modules or changing conventions
+1. **Clarify before specifying** — ask the top questions (max 5) and log them in the Decision Log
+2. **Trust the root PRD** over any other document when conflicts arise — but run the User-Facing Review on it too
+3. **Read BUGS.md and WARNINGS.md** before modifying affected components
+4. **Follow Plans serially** — do not skip steps or reconciliation (in Prototype mode, the declared path replaces the Plan)
+5. **Run acceptance tests** after completing each step, in whatever runnable form fits the deliverable
+6. **Use precise cross-references** (file:line, §section) in all documentation updates
+7. **Log every requester correction** (BUGS / ISSUES / CLAUDE.md) in the same turn you act on it
+8. **Update CLAUDE.md** when adding new modules or changing conventions
 
 ## Status Labels
 

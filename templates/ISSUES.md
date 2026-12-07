@@ -9,6 +9,7 @@ Feature gaps, improvements, and technical debt. Each issue includes a clear prob
 **Status:** Open | In Progress | Done
 **Priority:** Critical | High | Medium | Low
 **Component:** `module.py` → `function_name()`
+**Source:** Requester feedback (YYYY-MM-DD, verbatim: "…") | User-Facing Review | Reconciliation | Agent
 
 ### Problem
 

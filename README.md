@@ -72,6 +72,19 @@ VIR defines several document types, each with a specific purpose and format:
 | **Agent Onboarding** | AI agent context file (CLAUDE.md / AGENTS.md) | [`templates/AGENTS.md`](templates/AGENTS.md) |
 | **Proposal** *(optional)* | Pre-implementation solution proposal with risk and PRD impact assessment | [`templates/PROPOSAL.md`](templates/PROPOSAL.md) |
 | **Local Test** *(optional)* | Isolated validation of a proposal before any PRD or production code is modified | [`templates/LOCAL_TEST.md`](templates/LOCAL_TEST.md) |
+| **Product PRD** | Root PRD for user-facing products: personas, hypotheses, journey, experience rules, Decision Log, Artefacts Register | [`templates/PRD-PRODUCT.md`](templates/PRD-PRODUCT.md) |
+| **User-Facing Review** | Binary checklist run on every screen, message and media asset before it is called done | [`templates/REVIEW.md`](templates/REVIEW.md) |
+
+## What's New: Product Track
+
+Learned from running VIR end to end on a product-design exercise (PRD → prototype → demo video):
+
+1. **Phase 0.5 Clarify** — the agent asks its top ≤5 questions before specifying; answers go to a Decision Log
+2. **Product PRD template** — personas, hypotheses, journey, experience rules, Decision Log, Artefacts Register
+3. **Acceptance tests in any runnable form** — browser scripts and Gherkin for UI, review checklists for content
+4. **User-Facing Review in Reconcile** — applies to the PRD too: authoritative, not infallible
+5. **Prototype Mode** — a declared lightweight path, so skipped steps are decisions, not omissions
+6. **Feedback Capture** — every requester correction is logged in BUGS / ISSUES in the same turn
 
 ## Using VIR with Claude Code
 
@@ -84,13 +97,15 @@ VIR was designed to work with AI coding agents, and Claude Code is the primary t
 
 ## Quick Start
 
-1. Copy the templates you need from `templates/` into your project's `docs/` directory
-2. Start with the **Root PRD** — this is your single source of truth
-3. Add **Extension Specs** as your system grows in complexity
-4. *(Optional)* For non-trivial changes, write a **Proposal** before touching any boundary document — use `PROPOSAL.md` to define the solution, risks, and PRD impact, then validate locally with `LOCAL_TEST.md`
-5. Create **Implementation Plans** before building each major component
-6. Track production issues in **BUGS.md**, feature gaps in **ISSUES.md**, and known limitations in **WARNINGS.md**
-7. Write an **Agent Onboarding** file (`CLAUDE.md` or equivalent) so AI agents have full project context
+1. Copy the templates you need from `templates/` into your project's `docs/` directory, and declare the **VIR mode** (Prototype or Full) in `CLAUDE.md`
+2. **Clarify** — have the agent ask its top ≤5 questions and record them in the PRD Decision Log
+3. Start with the **Root PRD** (`PRD.md` for systems, `PRD-PRODUCT.md` for user-facing products) — this is your single source of truth
+4. Add **Extension Specs** as your system grows in complexity
+5. *(Optional)* For non-trivial changes, write a **Proposal** before touching any boundary document — use `PROPOSAL.md` to define the solution, risks, and PRD impact, then validate locally with `LOCAL_TEST.md`
+6. Create **Implementation Plans** before building each major component (skipped in Prototype mode — the PRD's Core Flow is the plan)
+7. Before calling anything user-facing done, run the **User-Facing Review** (`REVIEW.md`)
+8. Track production issues in **BUGS.md**, feature gaps in **ISSUES.md**, and known limitations in **WARNINGS.md** — including every correction the requester makes
+9. Write an **Agent Onboarding** file (`CLAUDE.md` or equivalent) so AI agents have full project context
 
 ## Directory Structure
 
@@ -98,7 +113,8 @@ VIR was designed to work with AI coding agents, and Claude Code is the primary t
 your-project/
 ├── CLAUDE.md              # Agent onboarding (or AGENTS.md)
 ├── docs/
-│   ├── PRD.md             # Root PRD — axiomatic source of truth
+│   ├── PRD.md             # Root PRD — axiomatic source of truth (PRD-PRODUCT format for products)
+│   ├── REVIEW-*.md        # User-Facing Review records (one per artefact review)
 │   ├── BUGS.md            # Bug tracker (VIR format)
 │   ├── ISSUES.md          # Issue backlog (VIR format)
 │   ├── WARNINGS.md        # Known limitations (VIR format)
@@ -132,6 +148,7 @@ VIR is designed to give AI coding agents the context they need to make correct d
 - Follow Implementation Plans serially — do not skip steps or reconciliation
 - Run embedded acceptance tests after completing each step
 - Use precise cross-references (file:line, §section) in all documentation updates
+- Clarify before specifying, run the User-Facing Review before calling anything done, and log every requester correction
 
 ## Status Labels
 

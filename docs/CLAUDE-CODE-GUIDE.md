@@ -78,6 +78,25 @@ Reference them in CLAUDE.md so Claude Code knows they exist:
 
 ## Workflows
 
+### Prototyping a product (Prototype mode)
+
+For a clickable prototype, mock-up or demo, declare `**VIR mode:** Prototype` in CLAUDE.md and run the light path:
+
+```
+You: "Read the brief. Ask me your 5 most important questions before writing
+      anything, ranked by how much each answer changes the build."
+      → answers go to docs/PRD.md §11 Decision Log (verbatim, then the decision)
+
+You: "Write docs/PRD.md from templates/PRD-PRODUCT.md, then build the
+      prototype from §5 Core Flow."
+
+You: "Reconcile: run templates/REVIEW.md on the prototype and the PRD,
+      save it as docs/REVIEW-prototype.md, fix every FAIL, and update the
+      Artefacts Register."
+```
+
+When the requester corrects something ("this shouldn't be there"), Claude Code logs it in `docs/ISSUES.md` with **Source: requester feedback** and updates the PRD change log in the same turn as the fix.
+
 ### Building a new feature
 
 **0. *(Optional)* Write a proposal first** — for changes affecting interfaces or multiple files:

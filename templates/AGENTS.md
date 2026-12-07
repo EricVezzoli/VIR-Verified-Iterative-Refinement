@@ -46,7 +46,11 @@
 
 [List the non-obvious rules that an AI agent MUST follow. Examples:]
 
-- **`docs/PRD.md` is the authoritative spec.** Sub-documents extend but do not override it.
+- **VIR mode:** Prototype | Full — in Prototype mode follow METHODOLOGY §Prototype Mode; skipped steps are by design.
+- **Clarify first.** Before writing or re-scoping the PRD, ask at most 5 questions and record them in the PRD Decision Log.
+- **`docs/PRD.md` is the authoritative spec.** Sub-documents extend but do not override it. It is still subject to the User-Facing Review (`docs/REVIEW-*.md`).
+- **Log every requester correction in the same turn** — defect → `docs/BUGS.md`, requirement change → `docs/ISSUES.md` (Source: requester feedback) + PRD change log, lasting preference → this file.
+- **Nothing internal on screen.** No JSON, ids or raw AI output in anything a user sees.
 - **All configuration is centralized in `.env`** — `config.py` is the parser/validator, not the source of truth.
 - **Do not modify the PRD for non-trivial changes without a passing Local Test.** Check `docs/proposals/` for any pending proposal covering the component you are about to change. If one exists and its linked `docs/local-tests/LOCAL_TEST-*.md` is not in status **Pass**, do not proceed with PRD updates.
 - **Tag convention:** [lowercase/uppercase/enum — whatever your project uses]
