@@ -80,6 +80,24 @@ Reference them in CLAUDE.md so Claude Code knows they exist:
 
 ### Building a new feature
 
+**0. *(Optional)* Write a proposal first** — for changes affecting interfaces or multiple files:
+
+```
+You: "Before we touch any code, write a proposal for the authentication
+      subsystem in docs/proposals/PROPOSAL-auth.md. Reference any open
+      issues in docs/ISSUES.md that this resolves. Follow templates/PROPOSAL.md."
+```
+
+Then validate locally:
+
+```
+You: "Create docs/local-tests/LOCAL_TEST-auth.md. Run the baseline,
+      apply the proposed changes in a local branch, run unit and
+      regression tests, and record the result. Follow templates/LOCAL_TEST.md."
+```
+
+Only proceed to step 1 once the Local Test status is **Pass**.
+
 **1. Write the spec first** — create an extension spec in `docs/spec/`:
 
 ```
@@ -255,6 +273,8 @@ One of VIR's biggest benefits with Claude Code is **continuity across conversati
 | Known limitations | `docs/WARNINGS.md` | When modifying affected components |
 | Open issues | `docs/ISSUES.md` | When asked about backlog |
 | Implementation progress | `docs/plan-*.md` | When continuing multi-step work |
+| Pending proposals | `docs/proposals/PROPOSAL-*.md` | When a change requires a pre-implementation gate |
+| Local test records | `docs/local-tests/LOCAL_TEST-*.md` | When resuming a proposal that was partially validated |
 
 ### Resuming work across conversations
 

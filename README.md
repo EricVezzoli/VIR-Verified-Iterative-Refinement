@@ -70,6 +70,8 @@ VIR defines several document types, each with a specific purpose and format:
 | **Integration Tests** | Manual test suite with pass/fail criteria | [`templates/TESTS.md`](templates/TESTS.md) |
 | **Deployment Runbook** | Production setup and operations guide | [`templates/DEPLOYMENT.md`](templates/DEPLOYMENT.md) |
 | **Agent Onboarding** | AI agent context file (CLAUDE.md / AGENTS.md) | [`templates/AGENTS.md`](templates/AGENTS.md) |
+| **Proposal** *(optional)* | Pre-implementation solution proposal with risk and PRD impact assessment | [`templates/PROPOSAL.md`](templates/PROPOSAL.md) |
+| **Local Test** *(optional)* | Isolated validation of a proposal before any PRD or production code is modified | [`templates/LOCAL_TEST.md`](templates/LOCAL_TEST.md) |
 
 ## Using VIR with Claude Code
 
@@ -85,9 +87,10 @@ VIR was designed to work with AI coding agents, and Claude Code is the primary t
 1. Copy the templates you need from `templates/` into your project's `docs/` directory
 2. Start with the **Root PRD** — this is your single source of truth
 3. Add **Extension Specs** as your system grows in complexity
-4. Create **Implementation Plans** before building each major component
-5. Track production issues in **BUGS.md**, feature gaps in **ISSUES.md**, and known limitations in **WARNINGS.md**
-6. Write an **Agent Onboarding** file (`CLAUDE.md` or equivalent) so AI agents have full project context
+4. *(Optional)* For non-trivial changes, write a **Proposal** before touching any boundary document — use `PROPOSAL.md` to define the solution, risks, and PRD impact, then validate locally with `LOCAL_TEST.md`
+5. Create **Implementation Plans** before building each major component
+6. Track production issues in **BUGS.md**, feature gaps in **ISSUES.md**, and known limitations in **WARNINGS.md**
+7. Write an **Agent Onboarding** file (`CLAUDE.md` or equivalent) so AI agents have full project context
 
 ## Directory Structure
 
@@ -101,6 +104,10 @@ your-project/
 │   ├── WARNINGS.md        # Known limitations (VIR format)
 │   ├── TESTS.md           # Integration test suite
 │   ├── DEPLOYMENT.md      # Production runbook
+│   ├── proposals/         # Optional — pre-implementation proposals
+│   │   └── PROPOSAL-*.md  # One file per proposal (P1, P2, ...)
+│   ├── local-tests/       # Optional — local validation records
+│   │   └── LOCAL_TEST-*.md # One file per test run, linked to proposal
 │   └── spec/              # Extension specifications
 │       ├── PRD-auth.md    # Example: auth subsystem spec
 │       ├── PRD-api.md     # Example: API layer spec

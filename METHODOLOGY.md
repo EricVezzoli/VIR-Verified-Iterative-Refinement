@@ -73,6 +73,18 @@ This serves two purposes:
 2. Create **extension specs** for complex subsystems
 3. Define **success criteria** — measurable outcomes that determine when the work is done
 
+### Phase 1.5: Propose & Validate *(optional)*
+
+This phase is a pre-implementation gate for changes that affect interfaces, contracts, or multiple components. Skip it for trivial changes (single-file, no contract impact).
+
+1. Write a **Proposal** (`PROPOSAL.md`) — define the solution, affected files, interface delta, risks, and PRD impact before touching any boundary document
+2. Reference any originating bugs (`BUGS.md`) or issues (`ISSUES.md`) in the proposal so the full cycle is traceable
+3. Run a **Local Test** (`LOCAL_TEST.md`) in an isolated branch — capture the baseline, apply changes, run unit + regression + end-to-end tests
+4. **If Local Test passes:** update the PRD per the proposal's §PRD Impact, then proceed to Phase 2
+5. **If Local Test fails:** revise the proposal and repeat — never update the PRD or merge to main on a failed test
+
+> **Key invariant:** The PRD is only updated after local validation passes. The proposal never modifies the source of truth until the solution is confirmed.
+
 ### Phase 2: Plan
 
 1. Derive an **implementation plan** from the spec
@@ -128,6 +140,8 @@ This file is the agent's "briefing document." It should be comprehensive enough 
 | Adding a new component | PRD §Extension Points + SPEC template | Consistent patterns for new code |
 | Deploying changes | DEPLOYMENT.md | Exact commands and verification steps |
 | Validating changes | TESTS.md | Runnable test commands with expected output |
+| Proposing a non-trivial change | PROPOSAL.md | Captures solution, risks, and PRD impact before any code is written |
+| Validating a proposal locally | LOCAL_TEST.md | Gates PRD updates behind a confirmed local pass |
 
 ### Key Rules for Agents
 

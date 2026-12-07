@@ -27,6 +27,10 @@
 │   ├── WARNINGS.md              # Known limitations (VIR)
 │   ├── TESTS.md                 # Integration test suite (VIR)
 │   ├── DEPLOYMENT.md            # Production runbook (VIR)
+│   ├── proposals/               # Pre-implementation proposals (optional, VIR)
+│   │   └── PROPOSAL-*.md        # One file per proposal — check before modifying PRD
+│   ├── local-tests/             # Local validation records (optional, VIR)
+│   │   └── LOCAL_TEST-*.md      # Linked to proposal — must be Pass before PRD update
 │   └── spec/                    # Extension specifications
 │       └── PRD-<subsystem>.md   # Per-subsystem specs
 ├── src/                         # Application source code
@@ -44,6 +48,7 @@
 
 - **`docs/PRD.md` is the authoritative spec.** Sub-documents extend but do not override it.
 - **All configuration is centralized in `.env`** — `config.py` is the parser/validator, not the source of truth.
+- **Do not modify the PRD for non-trivial changes without a passing Local Test.** Check `docs/proposals/` for any pending proposal covering the component you are about to change. If one exists and its linked `docs/local-tests/LOCAL_TEST-*.md` is not in status **Pass**, do not proceed with PRD updates.
 - **Tag convention:** [lowercase/uppercase/enum — whatever your project uses]
 - **No [specific thing to avoid]** — [reason why]
 
